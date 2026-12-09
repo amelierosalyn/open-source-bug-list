@@ -5,7 +5,7 @@ The idea behind this application is to fetch a list of unassigned, open issues f
 ## Stack
 - Ruby 4.0
 - Rails 8.1
-- React 19
+- React 19.3
 
 The backend of the application is built with Rails and serves an API endpoint at `GET /api/issues`. This endpoint fetches a list of up to 30 open and unassigned issues from GitHub's public issue search, filtered by the bug label for each featured project as defined by the application.
 
