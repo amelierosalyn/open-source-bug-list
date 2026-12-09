@@ -3,7 +3,7 @@
 The idea behind this application is to fetch a list of unassigned, open issues from popular projects on GitHub that are labelled as bugs. This allows a developer looking to contribute to the project to browse current issues and find one that they can work on.
 
 ## Stack
-- Ruby 4.0.5
+- Ruby 4.0
 - Rails 8.1
 - React 19
 
