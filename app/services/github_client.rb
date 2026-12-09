@@ -4,6 +4,16 @@ require "net/http"
 class GithubClient
   class Error < StandardError; end
   class RateLimitError < Error; end
+  class ValidationError < Error
+    attr_reader :error_code
+
+    def initialize(message, error_code)
+      @error_code = error_code
+      super(message)
+    end
+  end
+
+  attr_accessor :options
 
   BUG_LABELS = {
     "puma/puma" => "bug",
@@ -11,12 +21,20 @@ class GithubClient
     "heartcombo/devise" => "Bug"
   }.freeze
 
+  VALID_PARAMS = { sort: ['comments', 'recent']}
+
+  def initialize(options = {})
+    @options = options.to_hash.slice(*VALID_PARAMS.keys)
+
+    validate_options(options)
+  end
+
   def open_bugs
     uri = URI("https://api.github.com/search/issues")
     uri.query = URI.encode_www_form(
       q: search_query,
-      sort: "updated",
-      order: "desc",
+      sort: convert_sort_value(options[:sort])['by'],
+      order: convert_sort_value(options[:sort])['order'],
       per_page: 30,
       advanced_search: true
     )
@@ -81,5 +99,33 @@ class GithubClient
     response["x-ratelimit-remaining"] == "0" ||
       response.key?("retry-after") ||
       response.body.to_s.downcase.include?("secondary rate limit")
+  end
+
+  def validate_options(options)
+    return unless options.any?
+
+    unless options.keys.all? { |key| VALID_PARAMS.key?(key) }
+      raise ValidationError.new("Invalid parameter '#{options.keys.first}'. Must be one of: #{VALID_PARAMS.keys.join(', ')}", 'invalid_parameter')
+    end
+
+    VALID_PARAMS.each do |key, valid_values|
+      unless options.key?(key) && valid_values.include?(options[key])
+        raise ValidationError.new("Invalid value for parameter '#{key}'. Must be one of: #{valid_values.join(', ')}", "invalid_#{key}")
+      end
+    end
+  end
+
+  def convert_sort_value(sort)
+    sort_hash = {}
+
+    case sort
+    when 'comments'
+      sort_hash['by'] = 'comments'
+      sort_hash['order'] = 'asc'
+    else # default
+      sort_hash['by'] = 'updated'
+      sort_hash['order'] = 'desc'
+    end
+    sort_hash
   end
 end
