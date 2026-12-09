@@ -60,8 +60,7 @@ function App() {
       <header className="finder-header">
         <h1>Open Source Bug Directory</h1>
         <p className="mb-0">
-          Find an open-source bug to work on in your spare time. Browse up to 30 recently updated,
-          open, unassigned bugs in selected Ruby projects.
+          Find an open-source bug to work on in your spare time. Browse up to 30 recently updated, open and unassigned bug issues in featured projects.
         </p>
       </header>
 
@@ -74,7 +73,7 @@ function App() {
             <p className="alert alert-warning" role="status">GitHub returned partial search results.</p>
           )}
           {issues.length === 0 ? (
-            <p>No open, unassigned bugs were found.</p>
+            <p>No open, unassigned bug issues were found.</p>
           ) : (
             <>
               <div className="finder-controls">

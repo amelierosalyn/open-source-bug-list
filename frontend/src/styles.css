@@ -1,10 +1,11 @@
 body {
-  background: #f8f6f3;
+  background: #fff;
   border-top: 4px solid #9d2c41;
   color: #28232a;
 }
 
 .finder-shell {
+  --finder-rule: #ded7db;
   max-width: 58rem;
 }
 
@@ -16,6 +17,7 @@ body {
   font-size: clamp(2.3rem, 6vw, 3.6rem);
   font-weight: 750;
   letter-spacing: -0.04em;
+  text-wrap: balance;
 }
 
 .finder-header p,
@@ -25,14 +27,26 @@ body {
 }
 
 .finder-controls {
-  background: #fff;
-  border: 1px solid #e5dce0;
-  border-radius: 0.75rem;
-  padding: 1rem;
+  border-block: 1px solid var(--finder-rule);
+  padding-block: 1rem;
 }
 
 .finder-controls label {
   font-weight: 600;
+}
+
+.finder-controls .form-select {
+  border-color: #958a91;
+  border-radius: 0.125rem;
+}
+
+.finder-controls .form-select:focus {
+  border-color: #8e2539;
+  box-shadow: none;
+}
+
+.finder-shell .alert {
+  border-radius: 0.125rem;
 }
 
 .finder-shell :focus-visible {
@@ -46,18 +60,15 @@ body {
 }
 
 .issue-list {
-  display: grid;
-  gap: 0.75rem;
+  border-block-end: 1px solid var(--finder-rule);
 }
 
 .issue-card {
   display: grid;
   gap: 0.75rem;
   grid-template-columns: minmax(0, 1fr);
-  background: #fff;
-  border: 1px solid #e5dce0;
-  border-radius: 0.75rem;
-  padding: 1rem;
+  border-block-start: 1px solid var(--finder-rule);
+  padding-block: 1rem;
   overflow-wrap: anywhere;
 }
 
@@ -71,6 +82,7 @@ body {
 .issue-title {
   margin-bottom: 0;
   font-size: 1.125rem;
+  font-weight: 650;
   line-height: 1.4;
 }
 
@@ -93,8 +105,7 @@ body {
 
 .issue-label {
   max-width: 100%;
-  padding: 0.2rem 0.55rem;
-  border-radius: 0.5rem;
+  padding: 0.2rem 0.5rem;
   background: #f3edf0;
   color: #564450;
   font-size: 0.8rem;
@@ -111,7 +122,7 @@ body {
 @media (min-width: 576px) {
   .issue-card {
     grid-template-columns: minmax(0, 1fr) auto;
-    padding: 1.125rem 1.25rem;
+    padding-block: 1.125rem;
   }
 
   .issue-meta {

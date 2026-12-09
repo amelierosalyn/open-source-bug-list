@@ -1,13 +1,13 @@
 # Open Source Bug Directory
 
-The idea behind this application is to fetch a list of open issues from popular projects on GitHub that are labelled as bugs. This allows a developer looking to contribute to the project to browse current issues and find one that they can work on.
+The idea behind this application is to fetch a list of unassigned, open issues from popular projects on GitHub that are labelled as bugs. This allows a developer looking to contribute to the project to browse current issues and find one that they can work on.
 
 ## Stack
 - Ruby 4.0.5
 - Rails 8.1
-- React 18.2
+- React 19
 
-The backend of the application is built with Rails and serves an API endpoint at `GET /api/issues`. This endpoint fetches a list of up to 30 open issues from GitHub's public issue search, filtered by the bug label for each featured project as defined by the application.
+The backend of the application is built with Rails and serves an API endpoint at `GET /api/issues`. This endpoint fetches a list of up to 30 open and unassigned issues from GitHub's public issue search, filtered by the bug label for each featured project as defined by the application.
 
 The frontend is a simple React application that fetches the issues from the backend API and displays them in a list. Users can filter the issues by repository and sort them by recent activity or fewest comments. The frontend also handles errors returned by the API and displays appropriate messages to the user.
 
@@ -17,7 +17,7 @@ Currently the application fetches issues from the following Ruby projects, but m
 
 - **[Puma](https://github.com/puma/puma/issues)** - the default web server for Rails 
 - **[RuboCop](https://github.com/rubocop/rubocop/issues)** - a popular Ruby linter and formatter 
-- **[Devise](https://github.com/plataformatec/devise/issues)** - provides authentication for Rails applications
+- **[Devise](https://github.com/heartcombo/devise/issues)** - provides authentication for Rails applications
 
 ## How to run
 
@@ -68,10 +68,10 @@ The application handles errors in the backend and frontend. The backend will ret
 The application allows users to filter the list of issues by repository and sort them by recent activity or fewest comments. The filtering and sorting is done on the frontend, so no additional requests are made to the backend when the user changes the filter or sort options. The backend does support sorting by recent activity or fewest comments, but the frontend does not currently use this functionality.
 
 ### Why only sort by recent activity or fewest comments?
-The application currently only supports sorting by recent activity or fewest comments, but more sorting options can be added in the future. The goal is to provide a simple list of issues that are likely to be good starting points for potential contributors - sorting by recent activity allows developers to find issues that are currently being worked on or have been recently updated, while sorting by fewest comments allows developers to find issues that are likely to be less complex and easier to fix.
+The application currently only supports sorting by recent activity or fewest comments, but more sorting options can be added in the future. The goal is to provide a simple list of issues that are likely to be good starting points for potential contributors - sorting by recent activity allows developers to find issues that are new or have been recently updated, while sorting by fewest comments allows developers to judge how much work a fix might require.
 
 ### Why not use a database or GitHub token?
 The application does not use a database or GitHub token because it only fetches public data from GitHub's public issue search API which does not require authentication. The application is designed to be simple and lightweight, and does not require any additional setup or configuration.
 
 ### What about pagination?
-The application currently only fetches a single page of up to 30 issues from GitHub's public issue search API - 30 was considered a reasonable limit for a simple list of recent issues. At the moment, if there are more than 30 issues that match the search criteria, the application will display a message indicating that there are more issues available on GitHub. The application does not currently support pagination, but this could be added in the future if required.
+The application currently only fetches a single page of up to 30 issues from GitHub's public issue search API - 30 was considered a reasonable limit for a simple list of recent issues. The application does not currently support pagination, but this could be added in the future if required.
