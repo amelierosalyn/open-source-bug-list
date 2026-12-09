@@ -4,6 +4,7 @@ require "net/http"
 class GithubClient
   class Error < StandardError; end
   class RateLimitError < Error; end
+
   class ValidationError < Error
     attr_reader :error_code
 
@@ -21,7 +22,7 @@ class GithubClient
     "heartcombo/devise" => "Bug"
   }.freeze
 
-  VALID_PARAMS = { sort: ['comments', 'recent']}
+  VALID_PARAMS = { sort: %w[comments recent] }
 
   def initialize(options = {})
     @options = options.to_hash.slice(*VALID_PARAMS.keys)
@@ -33,8 +34,8 @@ class GithubClient
     uri = URI("https://api.github.com/search/issues")
     uri.query = URI.encode_www_form(
       q: search_query,
-      sort: convert_sort_value(options[:sort])['by'],
-      order: convert_sort_value(options[:sort])['order'],
+      sort: convert_sort_value(options[:sort])["by"],
+      order: convert_sort_value(options[:sort])["order"],
       per_page: 30,
       advanced_search: true
     )
@@ -67,8 +68,8 @@ class GithubClient
 
     { issues: issues, incomplete_results: result.fetch("incomplete_results") }
   rescue Net::OpenTimeout, Net::ReadTimeout, SocketError, SystemCallError, IOError,
-         OpenSSL::SSL::SSLError, Net::HTTPBadResponse, JSON::ParserError, KeyError => error
-    raise Error, error.message
+         OpenSSL::SSL::SSLError, Net::HTTPBadResponse, JSON::ParserError, KeyError => e
+    raise Error, e.message
   end
 
   private
@@ -85,9 +86,7 @@ class GithubClient
   def check_response(response)
     return if response.code == "200"
 
-    if rate_limited?(response)
-      raise RateLimitError, "GitHub returned HTTP #{response.code}"
-    end
+    raise RateLimitError, "GitHub returned HTTP #{response.code}" if rate_limited?(response)
 
     raise Error, "GitHub returned HTTP #{response.code}"
   end
@@ -105,12 +104,15 @@ class GithubClient
     return unless options.any?
 
     unless options.keys.all? { |key| VALID_PARAMS.key?(key) }
-      raise ValidationError.new("Invalid parameter '#{options.keys.first}'. Must be one of: #{VALID_PARAMS.keys.join(', ')}", 'invalid_parameter')
+      raise ValidationError.new(
+        "Invalid parameter '#{options.keys.first}'. Must be one of: #{VALID_PARAMS.keys.join(', ')}", "invalid_parameter"
+      )
     end
 
     VALID_PARAMS.each do |key, valid_values|
       unless options.key?(key) && valid_values.include?(options[key])
-        raise ValidationError.new("Invalid value for parameter '#{key}'. Must be one of: #{valid_values.join(', ')}", "invalid_#{key}")
+        raise ValidationError.new("Invalid value for parameter '#{key}'. Must be one of: #{valid_values.join(', ')}",
+                                  "invalid_#{key}")
       end
     end
   end
@@ -119,12 +121,12 @@ class GithubClient
     sort_hash = {}
 
     case sort
-    when 'comments'
-      sort_hash['by'] = 'comments'
-      sort_hash['order'] = 'asc'
+    when "comments"
+      sort_hash["by"] = "comments"
+      sort_hash["order"] = "asc"
     else # default
-      sort_hash['by'] = 'updated'
-      sort_hash['order'] = 'desc'
+      sort_hash["by"] = "updated"
+      sort_hash["order"] = "desc"
     end
     sort_hash
   end

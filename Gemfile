@@ -1,19 +1,19 @@
-source 'https://rubygems.org'
+source "https://rubygems.org"
 
-gem 'puma', '>= 5.0'
-gem 'rails', '~> 8.1.4'
+gem "puma", ">= 5.0"
+gem "rails", "~> 8.1.4"
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
-gem 'tzinfo-data', platforms: %i[windows jruby]
+gem "tzinfo-data", platforms: %i[windows jruby]
 
 group :development do
-  gem 'rubocop', require: false
-  gem 'ruby-lsp-rspec', '~> 0.1.29', require: false
+  gem "rubocop", require: false
+  gem "ruby-lsp-rspec", "~> 0.1.29", require: false
 end
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
-  gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
+  gem "debug", platforms: %i[mri windows], require: "debug/prelude"
 
   # Audits gems for known security defects (use config/bundler-audit.yml to ignore issues)
   gem "bundler-audit", require: false
@@ -25,8 +25,7 @@ group :development, :test do
   gem "rubocop-rails-omakase", require: false
 end
 
-
 group :test do
-  gem 'rspec-rails', '~> 8.1'
-  gem 'webmock'
+  gem "rspec-rails", "~> 8.1"
+  gem "webmock"
 end

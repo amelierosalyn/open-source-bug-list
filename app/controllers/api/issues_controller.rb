@@ -5,13 +5,13 @@ module Api
       render json: result
     rescue GithubClient::RateLimitError
       render json: { error: "rate_limited", message: "GitHub's rate limit was reached. Try again later." },
-        status: :too_many_requests
+             status: :too_many_requests
     rescue GithubClient::ValidationError => e
       render json: { error: e.error_code, message: e.message },
-        status: :bad_request
+             status: :bad_request
     rescue GithubClient::Error
       render json: { error: "github_unavailable", message: "Could not load issues from GitHub. Try again later." },
-        status: :bad_gateway
+             status: :bad_gateway
     end
 
     private
