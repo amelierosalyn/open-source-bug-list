@@ -1,11 +1,10 @@
 body {
   background: #fff;
-  border-top: 4px solid #9d2c41;
-  color: #28232a;
+  color: #202a36;
 }
 
 .finder-shell {
-  --finder-rule: #ded7db;
+  --finder-rule: #d7e0e8;
   max-width: 58rem;
 }
 
@@ -23,7 +22,7 @@ body {
 .finder-header p,
 .result-count,
 .issue-meta {
-  color: #645961;
+  color: #596b7d;
 }
 
 .finder-controls {
@@ -36,12 +35,12 @@ body {
 }
 
 .finder-controls .form-select {
-  border-color: #958a91;
+  border-color: #8998a8;
   border-radius: 0.125rem;
 }
 
 .finder-controls .form-select:focus {
-  border-color: #8e2539;
+  border-color: #1f5f99;
   box-shadow: none;
 }
 
@@ -50,7 +49,7 @@ body {
 }
 
 .finder-shell :focus-visible {
-  outline: 2px solid #8e2539;
+  outline: 2px solid #1f5f99;
   outline-offset: 3px;
 }
 
@@ -74,7 +73,7 @@ body {
 
 .issue-repository {
   margin-bottom: 0.375rem;
-  color: #8e2539;
+  color: #1f5f99;
   font-size: 0.875rem;
   font-weight: 700;
 }
@@ -88,12 +87,12 @@ body {
 
 .issue-title a {
   color: inherit;
-  text-decoration-color: #ad6977;
+  text-decoration-color: #6b9bc4;
   text-underline-offset: 0.18em;
 }
 
 .issue-title a:hover {
-  color: #8e2539;
+  color: #1f5f99;
 }
 
 .issue-labels {
@@ -106,8 +105,8 @@ body {
 .issue-label {
   max-width: 100%;
   padding: 0.2rem 0.5rem;
-  background: #f3edf0;
-  color: #564450;
+  background: #edf4fa;
+  color: #3f566b;
   font-size: 0.8rem;
 }
 
