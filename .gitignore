@@ -12,3 +12,4 @@
 /frontend/dist/
 /public/bug-directory/
 /.idea/
+.DS_Store
